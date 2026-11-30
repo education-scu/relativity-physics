@@ -11,20 +11,20 @@
 <style>
 /* ============ THEME TOKENS ============ */
 html[data-theme="dark"]{
- --bg:#050914; --bg2:#0a1122; --surface:#0d1730; --surface2:#122040; --line:#22345e;
- --txt:#e9eefb; --mut:#9db0d8; --acc:#38bdf8; --acc2:#a78bfa; --onacc:#04101f;
- --hero1:#0b1533; --hero2:#1c1145; --hero3:#06303f; --note:#0a1f38;
- --shadow:0 10px 30px rgba(0,0,0,.45); --navbg:rgba(7,13,28,.92); --headbg:rgba(5,9,20,.9);
- --chip:#0d1c3d; --glass:rgba(15,25,52,.62); --glow1:rgba(56,130,246,.20); --glow2:rgba(139,92,246,.18);
+ --bg:#070a1a; --bg2:#0b1030; --surface:#101736; --surface2:#182148; --line:#2a3565;
+ --txt:#eceefc; --mut:#a3aad6; --acc:#818cf8; --acc2:#a78bfa; --onacc:#0b0e24; --win:#0a0f2c;
+ --hero1:#0c1233; --hero2:#221355; --hero3:#101d4d; --note:#131b42;
+ --shadow:0 10px 30px rgba(0,0,0,.45); --navbg:rgba(8,11,28,.92); --headbg:rgba(7,10,26,.9);
+ --chip:#141c44; --glass:rgba(16,23,54,.62); --glow1:rgba(99,102,241,.22); --glow2:rgba(167,139,250,.16);
  --cardshadow:0 14px 34px rgba(0,0,0,.38);
 }
 html[data-theme="light"]{
- --bg:#f2f4fa; --bg2:#ffffff; --surface:#ffffff; --surface2:#edf1f9; --line:#d5dcee;
- --txt:#141c33; --mut:#54628a; --acc:#3730a3; --acc2:#6d28d9; --onacc:#ffffff;
- --hero1:#e0e7ff; --hero2:#ede9fe; --hero3:#e0f2fe; --note:#eef4ff;
- --shadow:0 10px 26px rgba(30,41,82,.12); --navbg:rgba(255,255,255,.94); --headbg:rgba(242,244,250,.92);
- --chip:#eef1fb; --glass:rgba(255,255,255,.74); --glow1:rgba(99,102,241,.14); --glow2:rgba(14,165,233,.12);
- --cardshadow:0 14px 30px rgba(30,41,82,.10);
+ --bg:#eef0fb; --bg2:#ffffff; --surface:#ffffff; --surface2:#e6e9f8; --line:#ccd2ee;
+ --txt:#171b36; --mut:#4d5680; --acc:#4f46e5; --acc2:#7c3aed; --onacc:#ffffff; --win:#ffffff;
+ --hero1:#e2e6fd; --hero2:#eadffd; --hero3:#dbe2fd; --note:#eceefc;
+ --shadow:0 10px 26px rgba(23,27,80,.12); --navbg:rgba(255,255,255,.94); --headbg:rgba(238,240,251,.92);
+ --chip:#e8ebfa; --glass:rgba(255,255,255,.74); --glow1:rgba(99,102,241,.13); --glow2:rgba(139,92,246,.10);
+ --cardshadow:0 14px 30px rgba(23,27,80,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scrollbar-width:thin}
@@ -50,7 +50,8 @@ main{max-width:1080px;margin:auto;padding:18px 14px 10px;width:100%}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2) 55%,var(--hero3));border:1px solid var(--line);border-radius:24px;padding:36px 22px 30px;text-align:center;margin-bottom:18px;box-shadow:var(--cardshadow)}
 #starCv{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:0;pointer-events:none}
 .hero-in{position:relative;z-index:1}
-.hero h1{font-size:clamp(30px,6.4vw,44px);line-height:1.25;margin-bottom:10px;background:linear-gradient(92deg,var(--acc),var(--acc2) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(30px,6.4vw,44px);line-height:1.25;margin-bottom:10px;background:linear-gradient(92deg,var(--acc),var(--acc2) 45%,var(--acc) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0% 0}to{background-position:100% 0}}
 .cone{display:block;margin:14px auto 2px;max-width:340px;width:72%}
 .cone .ray{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.6s ease forwards .3s}
 .cone .gam{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.6s ease forwards .8s}
@@ -62,7 +63,13 @@ main{max-width:1080px;margin:auto;padding:18px 14px 10px;width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .card{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--cardshadow)}
 .grid .card{animation:cardIn .5s ease both}
-.grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.24s}
+.grid .card:nth-child(2){animation-delay:.06s}.grid .card:nth-child(3){animation-delay:.12s}.grid .card:nth-child(4){animation-delay:.18s}.grid .card:nth-child(5){animation-delay:.24s}.grid .card:nth-child(6){animation-delay:.30s}.grid .card:nth-child(7){animation-delay:.36s}
+.screen.on .sim{animation:cardIn .45s ease both}
+.comic .panel{animation:cardIn .55s ease both}
+.comic .panel:nth-child(2){animation-delay:.09s}.comic .panel:nth-child(3){animation-delay:.18s}
+.panel{transition:border-color .2s,transform .2s}
+.kf-item{transition:border-color .2s}
+@media (hover:hover){.panel:hover{border-color:var(--acc);transform:translateY(-2px)}.kf-item:hover{border-color:var(--acc)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .card h3{margin-bottom:8px;font-size:17px;line-height:1.45}
 .card p{color:var(--mut);font-size:14.5px}
@@ -174,7 +181,7 @@ footer{color:var(--mut);text-align:center;padding:8px 14px 4px;font-size:13.5px}
 <!-- HOME -->
 <section class="screen on" id="pg-home">
 <div class="hero"><canvas id="starCv"></canvas><div class="hero-in"><h1 data-i="h_title"></h1><p data-i="h_sub"></p>
-<svg class="cone" viewBox="0 0 340 92" fill="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path class="ray" d="M170 84 L60 8 M170 84 L280 8" stroke="url(#cg)" stroke-width="2" stroke-linecap="round" opacity=".85"/><path class="gam" d="M28 84 C120 84 210 82 258 60 C292 44 306 22 312 6" stroke="url(#cg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="170" cy="84" r="3.4" fill="url(#cg)"/></svg>
+<svg class="cone" viewBox="0 0 340 92" fill="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient></defs><path class="ray" d="M170 84 L60 8 M170 84 L280 8" stroke="url(#cg)" stroke-width="2" stroke-linecap="round" opacity=".85"/><path class="gam" d="M28 84 C120 84 210 82 258 60 C292 44 306 22 312 6" stroke="url(#cg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="170" cy="84" r="3.4" fill="url(#cg)"/></svg>
 <div class="stats" id="homeStats"></div>
 <a class="btn" id="bpBtn" href="#" data-i="h_bp"></a></div></div>
 <div class="grid" id="homeGrid"></div>
@@ -418,8 +425,8 @@ const COMICS=[
 ],
 [
 '<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><circle cx="252" cy="36" r="15" style="fill:#f59e0b"/><path d="M60 168 L96 84 L132 168" fill="none" style="stroke:var(--mut)" stroke-width="3"/><line x1="96" y1="84" x2="96" y2="168" style="stroke:var(--mut)" stroke-width="2"/><rect x="86" y="70" width="44" height="14" rx="4" style="fill:var(--acc)"/><path d="M108 70 L168 30" style="stroke:var(--acc)" stroke-width="3"/><path d="M196 168 L222 116 L248 168 Z" style="fill:var(--acc2)" opacity=".8"/><path d="M30 168 C50 130 44 108 62 84 M62 84 C50 96 44 96 34 92 M62 84 C66 68 78 62 92 64 M62 84 C76 88 84 84 92 74" fill="none" style="stroke:#10b981" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="170" x2="290" y2="170" style="stroke:var(--mut)" stroke-width="2"/><text x="150" y="192" text-anchor="middle" font-size="12" style="fill:var(--mut)">Príncipe · Sobral</text></svg>',
-'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:#070d1d"/><circle cx="150" cy="100" r="34" fill="#000" stroke="#3b4a6b" stroke-width="1.5"/><path d="M150 52 V34 M150 148 V166 M102 100 H84 M198 100 H216 M116 66 L104 54 M184 66 L196 54 M116 134 L104 146 M184 134 L196 146" style="stroke:#e9eefb" stroke-width="2" stroke-linecap="round" opacity=".85"/><circle cx="40" cy="40" r="2.4" fill="#fff"/><circle cx="262" cy="48" r="2.4" fill="#fff"/><circle cx="52" cy="160" r="2.2" fill="#fff"/><circle cx="256" cy="158" r="2.2" fill="#fff"/><circle cx="96" cy="26" r="2" fill="#fff"/><path d="M14 78 C70 74 108 70 138 76" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><path d="M162 76 C200 84 244 88 286 86" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><line x1="14" y1="78" x2="286" y2="86" style="stroke:var(--mut)" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="20" cy="77" r="3.4" style="fill:#fff"/><circle cx="280" cy="86" r="3.4" style="fill:#fff"/><text x="150" y="192" text-anchor="middle" font-size="12" style="fill:#9db0d8">29 May 1919 · total eclipse</text></svg>',
-'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="48" y="30" width="150" height="140" rx="6" fill="#0d1730" stroke="var(--line)"/><circle cx="82" cy="62" r="2.6" fill="#fff"/><circle cx="120" cy="48" r="2.2" fill="#fff"/><circle cx="164" cy="70" r="3" fill="#fff"/><circle cx="96" cy="112" r="2.4" fill="#fff"/><circle cx="150" cy="126" r="2.6" fill="#fff"/><circle cx="70" cy="142" r="2" fill="#fff"/><path d="M164 58 V82 M152 70 H176" style="stroke:#f59e0b" stroke-width="2"/><circle cx="216" cy="122" r="34" fill="none" style="stroke:var(--acc)" stroke-width="4"/><line x1="240" y1="146" x2="266" y2="172" style="stroke:var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M204 108 A34 34 0 0 1 236 100" fill="none" style="stroke:#fff" stroke-width="2" opacity=".5"/><text x="123" y="190" text-anchor="middle" font-size="12" style="fill:var(--mut)">the measured plates</text></svg>'
+'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:#070a1a"/><circle cx="150" cy="100" r="34" fill="#000" stroke="#3d4880" stroke-width="1.5"/><path d="M150 52 V34 M150 148 V166 M102 100 H84 M198 100 H216 M116 66 L104 54 M184 66 L196 54 M116 134 L104 146 M184 134 L196 146" style="stroke:#eceefc" stroke-width="2" stroke-linecap="round" opacity=".85"/><circle cx="40" cy="40" r="2.4" fill="#fff"/><circle cx="262" cy="48" r="2.4" fill="#fff"/><circle cx="52" cy="160" r="2.2" fill="#fff"/><circle cx="256" cy="158" r="2.2" fill="#fff"/><circle cx="96" cy="26" r="2" fill="#fff"/><path d="M14 78 C70 74 108 70 138 76" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><path d="M162 76 C200 84 244 88 286 86" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><line x1="14" y1="78" x2="286" y2="86" style="stroke:var(--mut)" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="20" cy="77" r="3.4" style="fill:#fff"/><circle cx="280" cy="86" r="3.4" style="fill:#fff"/><text x="150" y="192" text-anchor="middle" font-size="12" style="fill:#a3aad6">29 May 1919 · total eclipse</text></svg>',
+'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="48" y="30" width="150" height="140" rx="6" fill="#101736" stroke="var(--line)"/><circle cx="82" cy="62" r="2.6" fill="#fff"/><circle cx="120" cy="48" r="2.2" fill="#fff"/><circle cx="164" cy="70" r="3" fill="#fff"/><circle cx="96" cy="112" r="2.4" fill="#fff"/><circle cx="150" cy="126" r="2.6" fill="#fff"/><circle cx="70" cy="142" r="2" fill="#fff"/><path d="M164 58 V82 M152 70 H176" style="stroke:#f59e0b" stroke-width="2"/><circle cx="216" cy="122" r="34" fill="none" style="stroke:var(--acc)" stroke-width="4"/><line x1="240" y1="146" x2="266" y2="172" style="stroke:var(--acc)" stroke-width="6" stroke-linecap="round"/><path d="M204 108 A34 34 0 0 1 236 100" fill="none" style="stroke:#fff" stroke-width="2" opacity=".5"/><text x="123" y="190" text-anchor="middle" font-size="12" style="fill:var(--mut)">the measured plates</text></svg>'
 ],
 [
 '<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="70" y="26" width="160" height="148" rx="6" style="fill:var(--bg2)" stroke="var(--line)"/><line x1="90" y1="58" x2="210" y2="58" style="stroke:var(--line)" stroke-width="3"/><line x1="90" y1="140" x2="210" y2="140" style="stroke:var(--line)" stroke-width="3"/><line x1="90" y1="154" x2="180" y2="154" style="stroke:var(--line)" stroke-width="3"/><text x="150" y="112" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--acc)">E = mc²</text><path d="M216 150 L238 128 M238 128 l-12 2 M238 128 l-2 12" style="stroke:#f59e0b" stroke-width="3" fill="none"/><text x="150" y="192" text-anchor="middle" font-size="12" style="fill:var(--mut)">September 1905 · three pages</text></svg>',
@@ -427,9 +434,9 @@ const COMICS=[
 '<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><line x1="150" y1="30" x2="150" y2="120" style="stroke:var(--mut)" stroke-width="4"/><path d="M92 46 H208" style="stroke:var(--mut)" stroke-width="4"/><circle cx="150" cy="34" r="6" style="fill:var(--mut)"/><path d="M92 46 L74 84 M92 46 L110 84" style="stroke:var(--mut)" stroke-width="2"/><path d="M208 46 L190 84 M208 46 L226 84" style="stroke:var(--mut)" stroke-width="2"/><path d="M62 84 A30 14 0 0 0 122 84 Z" style="fill:var(--acc)"/><path d="M178 84 A30 14 0 0 0 238 84 Z" style="fill:var(--acc2)"/><rect x="80" y="58" width="24" height="20" style="fill:var(--bg2)" stroke="var(--line)"/><text x="92" y="73" text-anchor="middle" font-size="13" style="fill:var(--txt)">m</text><path d="M196 74 L202 58 L206 70 L214 52 L218 68 L224 58 L226 74 L220 82 L202 82 Z" style="fill:#f59e0b"/><path d="M118 128 C150 112 182 128 214 116" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><path d="M214 116 l-12 0 M214 116 l-4 -10" style="stroke:#f59e0b" stroke-width="2.5" fill="none"/><line x1="120" y1="164" x2="180" y2="164" style="stroke:var(--mut)" stroke-width="4"/><text x="150" y="190" text-anchor="middle" font-size="12" style="fill:var(--mut)">mass becomes energy</text></svg>'
 ],
 [
-'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:#070d1d"/><circle cx="52" cy="34" r="1.8" fill="#fff"/><circle cx="240" cy="26" r="1.8" fill="#fff"/><circle cx="276" cy="120" r="1.8" fill="#fff"/><circle cx="30" cy="150" r="1.8" fill="#fff"/><circle cx="196" cy="170" r="1.6" fill="#fff"/><path d="M96 92 A58 58 0 1 1 196 118" fill="none" style="stroke:var(--acc2)" stroke-width="2" stroke-dasharray="5 5"/><ellipse cx="102" cy="88" rx="34" ry="11" transform="rotate(-18 102 88)" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><circle cx="102" cy="88" r="17" fill="#000" stroke="#3b4a6b"/><ellipse cx="202" cy="116" rx="38" ry="12" transform="rotate(-18 202 116)" fill="none" style="stroke:var(--acc)" stroke-width="2.5"/><circle cx="202" cy="116" r="19" fill="#000" stroke="#3b4a6b"/><text x="150" y="190" text-anchor="middle" font-size="12" style="fill:#9db0d8">1.3 billion light years away</text></svg>',
+'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:#070a1a"/><circle cx="52" cy="34" r="1.8" fill="#fff"/><circle cx="240" cy="26" r="1.8" fill="#fff"/><circle cx="276" cy="120" r="1.8" fill="#fff"/><circle cx="30" cy="150" r="1.8" fill="#fff"/><circle cx="196" cy="170" r="1.6" fill="#fff"/><path d="M96 92 A58 58 0 1 1 196 118" fill="none" style="stroke:var(--acc2)" stroke-width="2" stroke-dasharray="5 5"/><ellipse cx="102" cy="88" rx="34" ry="11" transform="rotate(-18 102 88)" fill="none" style="stroke:#f59e0b" stroke-width="2.5"/><circle cx="102" cy="88" r="17" fill="#000" stroke="#3d4880"/><ellipse cx="202" cy="116" rx="38" ry="12" transform="rotate(-18 202 116)" fill="none" style="stroke:var(--acc)" stroke-width="2.5"/><circle cx="202" cy="116" r="19" fill="#000" stroke="#3d4880"/><text x="150" y="190" text-anchor="middle" font-size="12" style="fill:#a3aad6">1.3 billion light years away</text></svg>',
 '<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="52" y="86" width="196" height="13" style="fill:var(--acc)" opacity=".75"/><rect x="52" y="86" width="13" height="88" style="fill:var(--acc)" opacity=".75"/><rect x="240" y="78" width="16" height="28" style="fill:var(--mut)"/><rect x="44" y="166" width="28" height="16" style="fill:var(--mut)"/><rect x="44" y="78" width="30" height="30" style="fill:var(--acc2)"/><circle cx="120" cy="140" r="4" style="fill:#10b981"/><circle cx="180" cy="52" r="4" style="fill:#10b981"/><circle cx="238" cy="146" r="4" style="fill:#10b981"/><circle cx="96" cy="40" r="4" style="fill:#10b981"/><text x="248" y="66" text-anchor="middle" font-size="12" style="fill:var(--txt)">4 km</text><text x="30" y="130" text-anchor="middle" font-size="12" style="fill:var(--txt)" transform="rotate(-90 30 130)">4 km</text><text x="150" y="192" text-anchor="middle" font-size="12" style="fill:var(--mut)">LIGO · two detectors, one signal</text></svg>',
-'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="30" y="24" width="240" height="140" rx="8" fill="#0d1730" stroke="var(--line)"/><path d="M44 140 H256 M44 104 H256 M44 68 H256" style="stroke:#22345e" stroke-width="1.4"/><path d="M48 128 C70 122 84 134 98 126 C112 118 122 130 134 118 C146 106 154 120 166 102 C178 84 186 98 198 74 C208 54 220 58 234 40" fill="none" style="stroke:var(--acc)" stroke-width="3"/><text x="56" y="44" font-size="12" style="fill:#9db0d8">GW150914</text><text x="196" y="156" font-size="12" style="fill:#9db0d8">0.2 s</text><text x="150" y="190" text-anchor="middle" font-size="12" style="fill:var(--mut)">14 September 2015 · the chirp</text></svg>'
+'<svg viewBox="0 0 300 200" role="img"><rect width="300" height="200" style="fill:var(--surface2)"/><rect x="30" y="24" width="240" height="140" rx="8" fill="#101736" stroke="var(--line)"/><path d="M44 140 H256 M44 104 H256 M44 68 H256" style="stroke:#2a3565" stroke-width="1.4"/><path d="M48 128 C70 122 84 134 98 126 C112 118 122 130 134 118 C146 106 154 120 166 102 C178 84 186 98 198 74 C208 54 220 58 234 40" fill="none" style="stroke:var(--acc)" stroke-width="3"/><text x="56" y="44" font-size="12" style="fill:#a3aad6">GW150914</text><text x="196" y="156" font-size="12" style="fill:#a3aad6">0.2 s</text><text x="150" y="190" text-anchor="middle" font-size="12" style="fill:var(--mut)">14 September 2015 · the chirp</text></svg>'
 ]];
 
 </script>
@@ -440,8 +447,8 @@ let CUR = 'home';
 const C = 299792458;
 function gamma(b){return 1/Math.sqrt(1-b*b)}
 function TC(){return document.documentElement.dataset.theme==='light'
- ? {bg:'#edf2fc',axis:'#8494bd',acc:'#2563eb',acc2:'#6d28d9',path:'#d97706',good:'#059669',txt:'#1e2a4a',mut:'#5b6a94',ship:'#d7e3fb',win:'#ffffff'}
- : {bg:'#070d1d',axis:'#5f74a3',acc:'#38bdf8',acc2:'#a78bfa',path:'#fbbf24',good:'#34d399',txt:'#e9eefb',mut:'#9db0d8',ship:'#16294f',win:'#050914'};}
+ ? {bg:'#eef0fc',axis:'#8a93c4',acc:'#4f46e5',acc2:'#7c3aed',path:'#d97706',good:'#059669',txt:'#171b36',mut:'#4d5680',ship:'#dbe1fa',win:'#ffffff',hole:'#0d1233'}
+ : {bg:'#0a0f2c',axis:'#5d6aa8',acc:'#818cf8',acc2:'#a78bfa',path:'#fbbf24',good:'#34d399',txt:'#eceefc',mut:'#a3aad6',ship:'#1c2653',win:'#070a1a',hole:'#04061a'};}
 const FM = [
 [0,"x' = x - vt","Galilean transformation (position)","تحويل جاليليو (الموضع)"],
 [0,"u = u' + v","Classical velocity addition","جمع السرعات الكلاسيكي"],
@@ -515,7 +522,7 @@ function simHTML(i){
   `<div class="reads">${R(s.gps_s,'<span id="gpsSR"></span>')}${R(s.gps_g,'<span id="gpsGR"></span>')}${R(s.gps_n2,'<span id="gpsNet"></span>')}</div>`+CAP(s.gps_cap)+BTNS('gps')+NOTE(s.gps_n)+`</div>`+
   simHead([s.gc_t,s.gc_p])+
   `<canvas id="gcCv" height="230"></canvas>`+
-  LEG([['#0b0f1a',s.leg_hor],['var(--acc)',s.leg_clock],['var(--mut)',s.leg_far]])+CAP(s.gc_cap)+
+  LEG([['#0d1233',s.leg_hor],['var(--acc)',s.leg_clock],['var(--mut)',s.leg_far]])+CAP(s.gc_cap)+
   SL('gcM',22,31.5,0.00001,30.29885,s.gc_m)+
   `<div class="qrow"><span>${s.gc_q}</span><button class="sbtn" id="gcMoon">${s.gc_moon}</button><button class="sbtn" id="gcEarth">${s.gc_earth}</button><button class="sbtn" id="gcSun">${s.gc_sun}</button><button class="sbtn" id="gcStar">${s.gc_star}</button></div>`+
   SL('gcR',0,6,0.00001,1,s.gc_r)+
@@ -609,7 +616,7 @@ function fit(c){const r=c.getBoundingClientRect(); if(r.width>0) c.width=Math.ro
 function fitDraw(name){
  const pg=document.getElementById('pg-'+name); if(!pg) return;
  pg.querySelectorAll('canvas').forEach(fit);
- if(name==='home'){ const sc=document.getElementById('starCv'); if(sc){ const r=sc.getBoundingClientRect(); if(r.width>0){ sc.width=Math.round(r.width); sc.height=Math.round(r.height); } drawStars(0); } }
+ if(name==='home'){ fitHero(); } else { heroStop(); }
  if(name==='lec2' && document.getElementById('lcCv')) drawLC(V('lcB'));
  if(name==='lec3'){ if(document.getElementById('lenCv')) drawLen(V('lenB')); if(document.getElementById('stCv')) drawST(V('stB')); }
  if(name==='lec4' && document.getElementById('emCv')) drawEM(V('emB'));
@@ -686,7 +693,7 @@ function drawGC(){
  const s=gcState(), logR=V('gcR');
  const cx=W*0.34, cy=H*0.38, hr=17, orr=hr+8+(logR/6)*(Math.min(W,H)*0.26);
  x.strokeStyle=P.mut; x.setLineDash([5,4]); x.lineWidth=1.4; x.beginPath(); x.arc(cx,cy,orr,0,7); x.stroke(); x.setLineDash([]);
- x.fillStyle='#05070d'; x.beginPath(); x.arc(cx,cy,hr,0,7); x.fill();
+ x.fillStyle=P.hole; x.beginPath(); x.arc(cx,cy,hr,0,7); x.fill();
  x.strokeStyle=P.path; x.lineWidth=2; x.beginPath(); x.arc(cx,cy,hr,0,7); x.stroke();
  x.fillStyle=P.mut; x.font='12.5px sans-serif';
  x.fillText(LANG==='ar'?'أفق الحدث':'event horizon',cx-30,cy-hr-9);
@@ -804,23 +811,89 @@ function animGal(){
 
 (function loop(){ const c=document.getElementById('lcCv'); if(c && ANIM.lc && document.getElementById('pg-lec2').classList.contains('on')) drawLC(V('lcB')); requestAnimationFrame(loop); })();
 const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-let STARS=null;
-function drawStars(t){
- const c=document.getElementById('starCv'); if(!c||!c.width) return;
- const x=c.getContext('2d'),W=c.width,H=c.height,P=TC();
- x.clearRect(0,0,W,H);
- if(!STARS){ STARS=[]; let seed=42; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
-  for(let i=0;i<110;i++) STARS.push({x:rnd(),y:rnd()*0.85,r:rnd()*1.4+0.4,p:rnd()*6.28,s:0.6+rnd()*1.4}); }
- STARS.forEach(s=>{ const a=RM?0.75:0.35+0.55*Math.abs(Math.sin((t||0)/1400*s.s+s.p));
-  x.globalAlpha=a; x.fillStyle=P.txt; x.beginPath(); x.arc(s.x*W,s.y*H,s.r,0,7); x.fill(); });
- x.globalAlpha=1;
- const gy=H*0.76; x.lineWidth=1;
- for(let i=0;i<5;i++){ const yy=gy+i*((H-gy)/4); x.strokeStyle=P.acc; x.globalAlpha=0.15+0.05*i; x.beginPath();
-  for(let px=0;px<=W;px+=14){ const dip=Math.sin((px/W)*Math.PI)*(9+3*Math.sin((t||0)/2400+i)); const y=yy+dip*(0.4+i*0.35); px===0?x.moveTo(px,y):x.lineTo(px,y); } x.stroke(); }
- for(let i=0;i<=8;i++){ const gx=(W/8)*i; x.strokeStyle=P.acc2; x.globalAlpha=0.10; x.beginPath(); x.moveTo(gx,gy); x.lineTo(W/2+(gx-W/2)*1.5,H); x.stroke(); }
+/* ============ HERO SCENE: parallax starfield + breathing spacetime well + lensed photon stream ============ */
+const HERO = {stars:[], photons:[], ticks:0, frames:0, running:false, w:0, h:0, dpr:1, lastT:0, raf:0};
+function heroState(){ return {running:HERO.running, ticks:HERO.ticks, frames:HERO.frames, stars:HERO.stars.length, photons:HERO.photons.length, dpr:HERO.dpr, rm:RM}; }
+function hxA(hex,a){ const n=parseInt(hex.slice(1),16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
+function heroPhoton(x0){
+ const y=HERO.h*(0.14+Math.random()*0.44), x=(x0!==undefined?x0:-12);
+ return {x:x, y:y, px:x, py:y, vx:0.13+Math.random()*0.08, vy:0};
+}
+function heroBuild(){
+ const W=HERO.w, H=HERO.h; let seed=987654321;
+ const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+ const n=Math.max(60, Math.min(175, Math.round(W/4.2)));
+ HERO.stars=[];
+ for(let i=0;i<n;i++){ const layer=i%3; HERO.stars.push({x:rnd()*W, y:rnd()*H, layer:layer, r:0.5+rnd()*(layer===2?1.8:1.1), p:rnd()*6.283, s:0.5+rnd()*1.6, v:0.0035*(layer+1)}); }
+ const np=Math.max(10, Math.min(26, Math.round(W/36)));
+ HERO.photons=[];
+ for(let i=0;i<np;i++) HERO.photons.push(heroPhoton(rnd()*W));
+}
+function heroStep(dt){
+ const W=HERO.w, H=HERO.h, mx=W*0.5, my=H*0.56;
+ HERO.stars.forEach(s=>{ s.x-=s.v*dt*(s.layer+1); if(s.x<-3){ s.x=W+3; s.y=Math.random()*H; } });
+ HERO.photons.forEach(ph=>{
+  ph.px=ph.x; ph.py=ph.y;
+  const dx=mx-ph.x, dy=my-ph.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+  const pull=0.00022*dt/(1+d/70);
+  ph.vy+=pull*(dy/d); if(ph.vy>0.055) ph.vy=0.055; else if(ph.vy<-0.055) ph.vy=-0.055;
+  ph.x+=ph.vx*dt; ph.y+=ph.vy*dt;
+  if(ph.x>W+14||ph.y<-46||ph.y>H+46){ const np=heroPhoton(-12); ph.x=np.x; ph.y=np.y; ph.px=np.x; ph.py=np.y; ph.vx=np.vx; ph.vy=0; }
+ });
+}
+function heroGrid(x,W,H,t,P){
+ const mx=W*0.5, my=H*0.56, R=Math.max(120,W*0.30);
+ const depth=Math.min(30,H*0.10)*(1+0.10*Math.sin(t/2600));
+ const pull=(px,py)=>{ const dx=mx-px, dy=my-py, d=Math.sqrt(dx*dx+dy*dy)||1; const f=depth*Math.exp(-(d*d)/(R*R)); return [px+dx/d*f, py+dy/d*f]; };
+ x.lineWidth=1; x.strokeStyle=P.acc;
+ for(let gx=0; gx<=W; gx+=26){ x.globalAlpha=0.13; x.beginPath(); for(let py=-6; py<=H+6; py+=12){ const q=pull(gx,py); py<0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]); } x.stroke(); }
+ x.strokeStyle=P.acc2;
+ for(let gy=0; gy<=H; gy+=26){ x.globalAlpha=0.10; x.beginPath(); for(let px=-6; px<=W+6; px+=12){ const q=pull(px,gy); px<0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]); } x.stroke(); }
  x.globalAlpha=1;
 }
-(function starsLoop(t){ if(document.getElementById('pg-home').classList.contains('on')) drawStars(t||0); if(!RM) requestAnimationFrame(starsLoop); })();
+function drawHero(t){
+ const c=document.getElementById('starCv'); if(!c||!HERO.w) return;
+ const x=c.getContext('2d'), W=HERO.w, H=HERO.h, P=TC();
+ x.setTransform(HERO.dpr,0,0,HERO.dpr,0,0);
+ x.clearRect(0,0,W,H);
+ HERO.stars.forEach(s=>{ const a=RM?0.8:0.30+0.60*Math.abs(Math.sin(t/1300*s.s+s.p)); x.globalAlpha=a*(0.45+0.28*s.layer); x.fillStyle=P.txt; x.beginPath(); x.arc(s.x,s.y,s.r,0,7); x.fill(); });
+ x.globalAlpha=1;
+ heroGrid(x,W,H,t,P);
+ const mx=W*0.5, my=H*0.56, mr=15+2.5*Math.sin(t/1800);
+ const grd=x.createRadialGradient(mx,my,2,mx,my,mr*4.2);
+ grd.addColorStop(0,hxA(P.acc2,0.85)); grd.addColorStop(0.25,hxA(P.acc,0.42)); grd.addColorStop(1,hxA(P.acc,0));
+ x.fillStyle=grd; x.beginPath(); x.arc(mx,my,mr*4.2,0,7); x.fill();
+ x.fillStyle=hxA(P.acc2,0.95); x.beginPath(); x.arc(mx,my,mr*0.55,0,7); x.fill();
+ x.fillStyle=(document.documentElement.dataset.theme==='light'?P.acc:'#ffffff'); x.globalAlpha=0.9; x.beginPath(); x.arc(mx,my,mr*0.22,0,7); x.fill(); x.globalAlpha=1;
+ x.strokeStyle=P.path; x.fillStyle=P.path; x.lineWidth=1.6;
+ HERO.photons.forEach(ph=>{ x.globalAlpha=0.45; x.beginPath(); x.moveTo(ph.px,ph.py); x.lineTo(ph.x,ph.y); x.stroke(); x.globalAlpha=0.28; x.beginPath(); x.arc(ph.x,ph.y,3.4,0,7); x.fill(); x.globalAlpha=0.95; x.beginPath(); x.arc(ph.x,ph.y,1.6,0,7); x.fill(); });
+ x.globalAlpha=1;
+ HERO.frames++;
+}
+function heroLoop(t){
+ if(!HERO.running) return;
+ const dt=Math.min(50, HERO.lastT? t-HERO.lastT : 16); HERO.lastT=t;
+ heroStep(dt); drawHero(t); HERO.ticks++;
+ HERO.raf=requestAnimationFrame(heroLoop);
+}
+function heroStart(){
+ if(RM || HERO.running || !HERO.w) return;
+ const home=document.getElementById('pg-home');
+ if(!home || !home.classList.contains('on') || document.hidden) return;
+ HERO.running=true; HERO.lastT=0; HERO.raf=requestAnimationFrame(heroLoop);
+}
+function heroStop(){ HERO.running=false; if(HERO.raf) cancelAnimationFrame(HERO.raf); HERO.raf=0; }
+function fitHero(){
+ const c=document.getElementById('starCv'); if(!c) return;
+ const r=c.getBoundingClientRect();
+ if(r.width>=10 && r.height>=10){ HERO.dpr=Math.min(2, window.devicePixelRatio||1); HERO.w=r.width; HERO.h=r.height; c.width=Math.round(r.width*HERO.dpr); c.height=Math.round(r.height*HERO.dpr); }
+ else { HERO.dpr=1; HERO.w=c.width||300; HERO.h=c.height||150; c.width=HERO.w; c.height=HERO.h; }
+ heroBuild();
+ if(RM){ for(let i=0;i<130;i++) heroStep(16); drawHero(1500); }
+ else { drawHero(0); heroStart(); }
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) heroStop(); else heroStart(); });
+if(typeof IntersectionObserver!=='undefined'){ const hc=document.getElementById('starCv'); if(hc){ const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) heroStart(); else heroStop(); }); },{threshold:0.04}); io.observe(hc); } }
 window.addEventListener('resize',()=>fitDraw(CUR));
 window.addEventListener('load',()=>{ renderMath(); fitDraw(CUR); });
 /* INIT */
