@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativity Physics — Physics Department, Suez Canal University</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#0d1526;--bg2:#111d38;--card:#16233f;--line:#26355c;--txt:#e8edf7;--mut:#9fb0d0;--acc:#4da3ff;--acc2:#ffb84d;--good:#39d98a;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:50;background:rgba(13,21,38,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hwrap{max-width:1080px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:var(--acc);margin-inline-end:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button,.langbtn{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:15px}
+nav button.on{background:var(--acc);color:#06101f;border-color:var(--acc);font-weight:700}
+.langbtn{background:var(--bg2);color:var(--acc2);font-weight:700}
+main{max-width:1080px;margin:auto;padding:20px 14px 60px}
+.page{display:none}.page.on{display:block}
+.hero{background:linear-gradient(135deg,var(--bg2),#1b2c52);border:1px solid var(--line);border-radius:18px;padding:34px 24px;text-align:center;margin-bottom:20px}
+.hero h1{font-size:30px;margin-bottom:10px}
+.hero p{color:var(--mut);max-width:640px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:var(--acc);margin-bottom:8px;font-size:17px}
+.card p{color:var(--mut);font-size:14.5px}
+.btn{display:inline-block;background:var(--acc);color:#06101f;font-weight:700;border:none;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;font-size:15px;text-decoration:none;margin-top:10px}
+.btn.alt{background:var(--bg2);color:var(--acc);border:1px solid var(--acc)}
+h2.sec{font-size:23px;margin:24px 0 12px;color:var(--txt)}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.sim h3{color:var(--acc2);margin-bottom:6px}
+.sim .purpose{color:var(--mut);font-size:14.5px;margin-bottom:10px}
+canvas{width:100%;background:#0a1120;border:1px solid var(--line);border-radius:10px;display:block}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.ctl label{font-size:14.5px;color:var(--mut);min-width:170px}
+.ctl input[type=range]{flex:1;min-width:160px;height:44px}
+.ctl input[type=number]{width:110px;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px;min-height:44px;font-size:15px}
+.reads{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.read{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.read b{color:var(--acc)}
+.note{background:#12283f;border-inline-start:4px solid var(--acc);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--mut);margin-top:10px}
+.note b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--bg2);color:var(--acc)}
+td .katex{font-size:1.05em}
+ul.out{margin:8px 0 8px 20px;color:var(--mut);font-size:15px}
+[dir=rtl] ul.out{margin:8px 20px 8px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:20px 14px;font-size:14px}
+.tag{display:inline-block;background:var(--bg2);border:1px solid var(--line);color:var(--acc2);border-radius:20px;padding:3px 12px;font-size:13px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<div class="logo" data-i="logo"></div>
+<nav id="nav">
+<button data-p="home" class="on" data-i="n_home"></button>
+<button data-p="syllabus" data-i="n_syl"></button>
+<button data-p="l1" data-i="n_l1"></button>
+<button data-p="l2" data-i="n_l2"></button>
+<button data-p="l3" data-i="n_l3"></button>
+<button data-p="l4" data-i="n_l4"></button>
+<button data-p="l5" data-i="n_l5"></button>
+<button data-p="fmap" data-i="n_fm"></button>
+<button data-p="about" data-i="n_about"></button>
+</nav>
+<button class="langbtn" id="langBtn">عربي</button>
+</div></header>
+<main>
+<!-- HOME -->
+<section class="page on" id="pg-home">
+<div class="hero"><h1 data-i="h_title"></h1><p data-i="h_sub"></p>
+<a class="btn" href="https://drive.google.com/uc?export=download&id=1W2QPmefx1OrDlA8GQFMAMpiZw0fqNBNs" data-i="h_bp"></a></div>
+<div class="grid" id="homeGrid"></div>
+<h2 class="sec" data-i="h_how"></h2>
+<div class="card"><p data-i="h_howp" style="color:var(--mut)"></p></div>
+</section>
+<!-- SYLLABUS -->
+<section class="page" id="pg-syllabus">
+<h2 class="sec" data-i="s_title"></h2>
+<table><thead><tr><th data-i="s_c1"></th><th data-i="s_c2"></th><th data-i="s_c3"></th></tr></thead>
+<tbody id="sylBody"></tbody></table>
+</section>
+<!-- LECTURE PAGES get built by JS into these containers -->
+<section class="page" id="pg-l1"></section>
+<section class="page" id="pg-l2"></section>
+<section class="page" id="pg-l3"></section>
+<section class="page" id="pg-l4"></section>
+<section class="page" id="pg-l5"></section>
+<!-- FORMULA MAP -->
+<section class="page" id="pg-fmap">
+<h2 class="sec" data-i="fm_title"></h2>
+<p style="color:var(--mut)" data-i="fm_sub"></p>
+<div id="fmBody"></div>
+</section>
+<!-- ABOUT -->
+<section class="page" id="pg-about">
+<h2 class="sec" data-i="a_title"></h2>
+<div class="card"><p data-i="a_p1" style="color:var(--mut)"></p><p data-i="a_p2" style="color:var(--mut);margin-top:10px"></p></div>
+</section>
+</main>
+<footer data-i="foot"></footer>
+<script>
+const DL = {
+ l1:"https://drive.google.com/uc?export=download&id=1yxEljgMKX4S_tq2qWCwD3OhSB-Ol-X6U",
+ l2:"https://drive.google.com/uc?export=download&id=19Wbjh-fFA1d8LbphNrgTd8c1ffVxnUtf",
+ l3:"https://drive.google.com/uc?export=download&id=1Ga6Uwg90aaXAzqXehQZDg1SfphCUAs01",
+ l4:"https://drive.google.com/uc?export=download&id=19YP1MYLa-dJGnW0HXsO6qlUURJ9UHw6P",
+ l5:"https://drive.google.com/uc?export=download&id=1GCcKpjXlaHs6wxnXHJYmcumhasY8NFDT"};
+const T = {
+en:{logo:"Relativity Physics",n_home:"Home",n_syl:"Syllabus",n_l1:"Lecture 1",n_l2:"Lecture 2",n_l3:"Lecture 3",n_l4:"Lecture 4",n_l5:"Lecture 5",n_fm:"Formula Map",n_about:"About",
+h_title:"Relativity Physics",h_sub:"A simple, foundational course in five lectures: from space, time and reference frames to Einstein's postulates, spacetime, relativistic energy, and a first look at general relativity and its modern applications.",h_bp:"Download the Course Blueprint (PDF)",
+h_how:"How this course works",h_howp:"Each lecture page gives the learning outcomes, a download link for the lecture PDF, and interactive laboratories that let you change one quantity at a time and watch the physics respond. The Formula Map collects every key relation of the course in one cumulative view.",
+s_title:"Syllabus",s_c1:"Lecture",s_c2:"Title",s_c3:"Core ideas",
+fm_title:"Formula Map",fm_sub:"Every key relation of the course, grouped by lecture. Speeds are written with beta = v / c and the Lorentz factor gamma.",
+a_title:"About this course",a_p1:"Relativity Physics is a five-lecture foundational course of the Physics Department, Faculty of Science, Suez Canal University. It is built for clarity: complete but gentle derivations, one new idea at a time, and no advanced mathematics beyond what the ideas themselves need.",a_p2:"Lecture 1 builds the classical ground. Lectures 2 to 4 develop special relativity step by step. Lecture 5 opens the door to general relativity and shows where relativity works in daily life, from particle physics to satellite navigation.",
+foot:"Relativity Physics · Physics Department, Faculty of Science, Suez Canal University",
+outcomes:"Learning outcomes",download:"Download lecture PDF (PDF)",notice:"What to notice: ",
+syl:[["Lecture 1","Foundations for Relativity: Space, Time, and Reference Frames","Classical space and time, inertial frames, Galilean transformations, the speed of light problem, Michelson and Morley"],
+["Lecture 2","Einstein's Postulates, Simultaneity, and Time Dilation","The two postulates, relativity of simultaneity, the light clock, proper time, the twin paradox"],
+["Lecture 3","Length Contraction, Lorentz Transformations, and Spacetime","Lorentz transformations, length contraction, velocity addition, spacetime interval, Minkowski diagrams"],
+["Lecture 4","Relativistic Momentum, Energy, and Mass-Energy Equivalence","Relativistic momentum, rest energy, total energy, E = mc^2, the energy-momentum relation"],
+["Lecture 5","Introduction to General Relativity and Modern Applications","Equivalence principle, curved spacetime, light bending, black holes, GPS, gravitational waves"]],
+lecTag:["Lecture 1","Lecture 2","Lecture 3","Lecture 4","Lecture 5"]},
+ar:{logo:"الفيزياء النسبية",n_home:"الرئيسية",n_syl:"المنهج",n_l1:"المحاضرة 1",n_l2:"المحاضرة 2",n_l3:"المحاضرة 3",n_l4:"المحاضرة 4",n_l5:"المحاضرة 5",n_fm:"خريطة المعادلات",n_about:"عن المقرر",
+h_title:"الفيزياء النسبية",h_sub:"مقرر بسيط وتأسيسي في خمس محاضرات: من المكان والزمان وأطر الإسناد إلى مسلمات أينشتاين والزمكان والطاقة النسبية، ونظرة أولى على النسبية العامة وتطبيقاتها الحديثة.",h_bp:"تحميل مخطط المقرر (PDF)",
+h_how:"كيف يعمل هذا المقرر",h_howp:"كل صفحة محاضرة تعرض مخرجات التعلم ورابط تحميل ملف المحاضرة ومختبرات تفاعلية تتيح لك تغيير كمية واحدة في كل مرة وملاحظة استجابة الفيزياء. وتجمع خريطة المعادلات كل علاقات المقرر الأساسية في عرض تراكمي واحد.",
+s_title:"المنهج",s_c1:"المحاضرة",s_c2:"العنوان",s_c3:"الأفكار الأساسية",
+fm_title:"خريطة المعادلات",fm_sub:"كل علاقات المقرر الأساسية مجمعة بحسب المحاضرة. السرعات مكتوبة بدلالة بيتا = v / c ومعامل لورنتز جاما.",
+a_title:"عن هذا المقرر",a_p1:"الفيزياء النسبية مقرر تأسيسي من خمس محاضرات بقسم الفيزياء، كلية العلوم، جامعة قناة السويس. بُني من أجل الوضوح: اشتقاقات كاملة لكن لطيفة، وفكرة جديدة واحدة في كل مرة، وبدون رياضيات متقدمة تتجاوز ما تحتاجه الأفكار نفسها.",a_p2:"المحاضرة الأولى تبني الأرضية الكلاسيكية، والمحاضرات من الثانية إلى الرابعة تطور النسبية الخاصة خطوة بخطوة، والمحاضرة الخامسة تفتح باب النسبية العامة وتوضح أين تعمل النسبية في الحياة اليومية، من فيزياء الجسيمات إلى الملاحة بالأقمار الصناعية.",
+foot:"الفيزياء النسبية · قسم الفيزياء، كلية العلوم، جامعة قناة السويس",
+outcomes:"مخرجات التعلم",download:"تحميل ملف المحاضرة (PDF)",notice:"ما الذي تلاحظه: ",
+syl:[["المحاضرة 1","أساسيات النسبية: المكان والزمان وأطر الإسناد","المكان والزمان الكلاسيكيان، الأطر القصورية، تحويلات جاليليو، مشكلة سرعة الضوء، مايكلسون ومورلي"],
+["المحاضرة 2","مسلمات أينشتاين والتزامن وتمدد الزمن","المسلمتان، نسبية التزامن، ساعة الضوء، الزمن الذاتي، مفارقة التوأم"],
+["المحاضرة 3","انكماش الطول وتحويلات لورنتز والزمكان","تحويلات لورنتز، انكماش الطول، جمع السرعات، فاصل الزمكان، مخططات مينكوفسكي"],
+["المحاضرة 4","الزخم والطاقة النسبيان وتكافؤ الكتلة والطاقة","الزخم النسبي، طاقة السكون، الطاقة الكلية، E = mc^2، علاقة الطاقة والزخم"],
+["المحاضرة 5","مقدمة إلى النسبية العامة والتطبيقات الحديثة","مبدأ التكافؤ، الزمكان المنحني، انحناء الضوء، الثقوب السوداء، نظام تحديد المواقع، الموجات الثقالية"]],
+lecTag:["المحاضرة 1","المحاضرة 2","المحاضرة 3","المحاضرة 4","المحاضرة 5"]}};
+const LEC = [
+{t:"Foundations for Relativity: Space, Time, and Reference Frames",ta:"أساسيات النسبية: المكان والزمان وأطر الإسناد",pdf:"l1",
+ o:["Distinguish reference frames from inertial frames and state Newton's ideas of absolute space and time.","Apply the Galilean transformations and the classical rule for adding velocities.","Explain why the measured constancy of the speed of light conflicts with classical physics.","Describe the Michelson-Morley setup and what its null result forced physics to change."],
+ oa:["التمييز بين أطر الإسناد والأطر القصورية وذكر أفكار نيوتن عن المكان والزمان المطلقين.","تطبيق تحويلات جاليليو وقاعدة جمع السرعات الكلاسيكية.","شرح لماذا يتعارض ثبات سرعة الضوء المقاس مع الفيزياء الكلاسيكية.","وصف تجربة مايكلسون ومورلي وما فرضته نتيجتها الصفرية على الفيزياء."]},
+{t:"Einstein's Postulates, Simultaneity, and Time Dilation",ta:"مسلمات أينشتاين والتزامن وتمدد الزمن",pdf:"l2",
+ o:["State Einstein's two postulates and connect each one to a problem left by classical physics.","Explain the relativity of simultaneity with the train and lightning picture.","Derive time dilation from the light clock and use the Lorentz factor gamma correctly.","Resolve the twin paradox at this level and cite the muon evidence for time dilation."],
+ oa:["ذكر مسلمتي أينشتاين وربط كل منهما بمشكلة تركتها الفيزياء الكلاسيكية.","شرح نسبية التزامن بصورة القطار والبرق.","اشتقاق تمدد الزمن من ساعة الضوء واستخدام معامل لورنتز جاما استخداما صحيحا.","حل مفارقة التوأم عند هذا المستوى وذكر دليل الميوات على تمدد الزمن."]},
+{t:"Length Contraction, Lorentz Transformations, and Spacetime",ta:"انكماش الطول وتحويلات لورنتز والزمكان",pdf:"l3",
+ o:["Use the Lorentz transformations for position and time and state their classical limit.","Derive length contraction and define proper length.","Add velocities relativistically and show why the result never exceeds c.","Compute the spacetime interval, show it is invariant, and read a simple Minkowski diagram."],
+ oa:["استخدام تحويلات لورنتز للمكان والزمان وذكر حدها الكلاسيكي.","اشتقاق انكماش الطول وتعريف الطول الذاتي.","جمع السرعات نسبيا وإظهار لماذا لا تتجاوز النتيجة أبدا سرعة الضوء.","حساب فاصل الزمكان وإظهار ثباته وقراءة مخطط مينكوفسكي بسيط."]},
+{t:"Relativistic Momentum, Energy, and Mass-Energy Equivalence",ta:"الزخم والطاقة النسبيان وتكافؤ الكتلة والطاقة",pdf:"l4",
+ o:["Explain why momentum must be redefined and use p = gamma m v.","Compute rest energy, total energy and kinetic energy for a moving particle.","Follow a simple derivation of E = mc^2 and use the energy-momentum relation.","Apply mass-energy equivalence to nuclear and particle cases."],
+ oa:["شرح لماذا يجب إعادة تعريف الزخم واستخدام p = gamma m v.","حساب طاقة السكون والطاقة الكلية وطاقة الحركة لجسيم متحرك.","متابعة اشتقاق بسيط لعلاقة E = mc^2 واستخدام علاقة الطاقة والزخم.","تطبيق تكافؤ الكتلة والطاقة على أمثلة نووية وجسيمية."]},
+{t:"Introduction to General Relativity and Modern Applications",ta:"مقدمة إلى النسبية العامة والتطبيقات الحديثة",pdf:"l5",
+ o:["State the equivalence principle and explain gravity as curved spacetime, with the limits of the rubber sheet picture.","Describe light bending and gravitational time dilation with their key numbers.","Compute a Schwarzschild radius and explain what a black hole is at this level.","Explain how special and general relativity combine in the GPS clock correction."],
+ oa:["ذكر مبدأ التكافؤ وشرح الجاذبية كانحناء في الزمكان مع حدود صورة الملاءة المطاطية.","وصف انحناء الضوء وتمدد الزمن الثقالي بأرقامهما الأساسية.","حساب نصف قطر شفارتزشيلد وشرح ما هو الثقب الأسود عند هذا المستوى.","شرح كيف تجتمع النسبيتان الخاصة والعامة في تصحيح ساعات نظام تحديد المواقع."]}];
+</script>
+<script>
+const SIMTXT = {
+en:{gal_t:"Galilean Relativity Lab",gal_p:"A train moves along the platform while a ball is thrown inside it. Watch the ball from the platform: classical physics simply adds the two speeds.",gal_v:"Train speed v (m/s)",gal_u:"Ball speed in the train frame u' (m/s)",gal_r:"Ball speed seen from the platform u = u' + v",gal_n:"the platform observer and the train observer disagree about the ball's speed, but both use the same clock. This simple addition is exactly what fails for light in Lecture 1.",
+mm_t:"Michelson-Morley Lab",mm_p:"The interferometer compares light travel times along two arms of length L = 11 m. If Earth moved through a stationary ether at speed v, the fringe pattern should shift by the amount shown.",mm_v:"Earth speed through the ether v (x 10^4 m/s)",mm_e:"Expected fringe shift",mm_o:"Shift actually observed",mm_n:"the expected shift grows with v squared, yet the observed shift stayed at zero. No ether wind was ever detected.",
+lc_t:"Light Clock Lab",lc_p:"A light pulse bounces between two mirrors. In the clock's own frame the path is vertical; from the laboratory the moving clock draws a longer diagonal path, so each tick takes longer.",lc_b:"Clock speed beta = v / c",lc_g:"Lorentz factor gamma",lc_tk:"Tick measured in the lab (rest tick = 10.0 ns)",lc_n:"the faster the clock moves, the longer its tick. Nothing is wrong with the clock: time itself is measured differently by the two observers.",
+mu_t:"Muon Survival Lab",mu_p:"Muons are created about 10 km above the ground with a rest lifetime of only 2.2 microseconds. Classically almost none should reach the ground. Time dilation changes the verdict.",mu_b:"Muon speed beta = v / c",mu_c:"Survival without relativity",mu_r:"Survival with time dilation",mu_n:"at beta = 0.998 about 38 percent of the muons survive the trip, matching what detectors count. This is daily, measurable evidence for time dilation.",
+len_t:"Length Contraction Lab",len_p:"A ship of proper length 100 m flies past. Its length along the motion is measured shorter by the factor 1 / gamma, while its height is unchanged.",len_b:"Ship speed beta = v / c",len_l:"Measured length",len_n:"contraction happens only along the direction of motion, and only for the observer who sees the ship move. In the ship's own frame its length is still 100 m.",
+st_t:"Spacetime Diagram Lab",st_p:"A Minkowski diagram with the light cone at 45 degrees. The event P sits at t = 5 s and x = 3 light-seconds in frame S. Changing beta tilts the axes of the moving frame S' toward the light cone.",st_b:"Frame speed beta = v / c",st_tp:"Event time in S' (s)",st_xp:"Event position in S' (light-seconds)",st_i:"Interval squared (light-seconds)^2, same in both frames",st_n:"the coordinates of the event change with beta, but the interval does not. The axes of S' always tilt symmetrically toward the light cone, never past it.",
+va_t:"Velocity Addition Lab",va_p:"A ship moves at v and fires a probe forward at u' in its own frame. Einstein's addition rule replaces the classical sum.",va_u:"Probe speed in ship frame u' (units of c)",va_v:"Ship speed v (units of c)",va_o:"Probe speed seen from Earth",va_c:"Classical sum (for comparison)",va_n:"even 0.8 c plus 0.8 c gives only 0.976 c. The rule protects the cosmic speed limit automatically.",
+em_t:"Energy and Momentum Lab",em_p:"An electron (rest energy 0.511 MeV) speeds up. Watch its total energy, kinetic energy and momentum grow without bound as beta approaches 1, while its speed never reaches c.",em_b:"Electron speed beta = v / c",em_g:"Lorentz factor gamma",em_e:"Total energy E (MeV)",em_k:"Kinetic energy K (MeV)",em_p2:"Momentum times c, pc (MeV)",em_n:"energy and momentum keep growing past the classical values, but beta stays below 1. The speed of light is a limit on speed, not on energy.",
+me_t:"Mass-Energy Lab",me_p:"Rest energy hides inside every mass. Enter a mass and see the energy locked inside it if it were fully converted.",me_m:"Mass (grams)",me_j:"Energy (joules)",me_k:"Energy (kWh)",me_t2:"Equivalent (kilotons of TNT)",me_n:"one gram carries about 9 x 10^13 joules. Nuclear reactions release only a small fraction of this, yet that fraction powers stars and reactors.",
+lb_t:"Light Bending Lab",lb_p:"A light ray grazes a star of radius equal to the Sun's. General relativity bends the ray by the angle alpha = 4 G M / (c^2 R). Slide the mass and watch the bending grow.",lb_m:"Star mass (solar masses)",lb_a:"Deflection angle (arcseconds)",lb_n:"for one solar mass the prediction is 1.75 arcseconds, twice the Newtonian value. The 1919 eclipse measurements matched Einstein's number.",
+gps_t:"GPS Clock Lab",gps_p:"A satellite clock feels two competing effects: its motion slows it (special relativity) and the weaker gravity at altitude speeds it up (general relativity). Slide the orbital altitude.",gps_a:"Orbital altitude (km)",gps_s:"Motion effect (microseconds per day)",gps_g:"Gravity effect (microseconds per day)",gps_n2:"Net effect (microseconds per day)",gps_n:"at the GPS altitude of about 20,200 km the net is about +38 microseconds per day. Ignoring it would spoil positions by roughly 11 km every day."},
+ar:{gal_t:"مختبر نسبية جاليليو",gal_p:"قطار يتحرك على طول الرصيف بينما تُقذف كرة بداخله. راقب الكرة من الرصيف: الفيزياء الكلاسيكية تجمع السرعتين ببساطة.",gal_v:"سرعة القطار v (م/ث)",gal_u:"سرعة الكرة في إطار القطار u' (م/ث)",gal_r:"سرعة الكرة كما يراها الرصيف u = u' + v",gal_n:"مراقب الرصيف ومراقب القطار يختلفان حول سرعة الكرة، لكنهما يستخدمان الساعة نفسها. وهذا الجمع البسيط هو بالضبط ما يفشل مع الضوء في المحاضرة الأولى.",
+mm_t:"مختبر مايكلسون ومورلي",mm_p:"يقارن مقياس التداخل زمن رحلة الضوء على طول ذراعين طول كل منهما L = 11 م. فإذا تحركت الأرض عبر أثير ساكن بسرعة v، وجب أن ينزاح نمط الهدب بالمقدار المعروض.",mm_v:"سرعة الأرض عبر الأثير v (x 10^4 م/ث)",mm_e:"انزياح الهدب المتوقع",mm_o:"الانزياح المرصود فعليا",mm_n:"الانزياح المتوقع يكبر مع مربع v، ومع ذلك بقي الانزياح المرصود صفرا. لم يُرصد أي أثر لرياح أثير أبدا.",
+lc_t:"مختبر ساعة الضوء",lc_p:"نبضة ضوء ترتد بين مرآتين. في إطار الساعة نفسها يكون المسار رأسيا، أما من المختبر فترسم الساعة المتحركة مسارا قطريا أطول، فيستغرق كل نبض زمنا أطول.",lc_b:"سرعة الساعة بيتا = v / c",lc_g:"معامل لورنتز جاما",lc_tk:"النبض كما يقاس في المختبر (نبض السكون = 10.0 نانوثانية)",lc_n:"كلما أسرعت الساعة طال نبضها. لا عيب في الساعة: الزمن نفسه يقاس بشكل مختلف لدى المراقبين.",
+mu_t:"مختبر بقاء الميوات",mu_p:"تتكون الميوات على ارتفاع نحو 10 كم فوق الأرض وعمرها في السكون 2.2 ميكروثانية فقط. كلاسيكيا لا يكاد أي منها يصل إلى الأرض، لكن تمدد الزمن يغير الحكم.",mu_b:"سرعة الميو بيتا = v / c",mu_c:"البقاء بدون النسبية",mu_r:"البقاء مع تمدد الزمن",mu_n:"عند بيتا = 0.998 يبقى نحو 38 بالمئة من الميوات على قيد الحياة طوال الرحلة، مطابقا لما تعده الكواشف. هذا دليل يومي قابل للقياس على تمدد الزمن.",
+len_t:"مختبر انكماش الطول",len_p:"سفينة طولها الذاتي 100 م تمر مسرعة. يقاس طولها على طول الحركة أقصر بالمعامل 1 / جاما، بينما يبقى ارتفاعها كما هو.",len_b:"سرعة السفينة بيتا = v / c",len_l:"الطول المقاس",len_n:"يحدث الانكماش فقط على طول اتجاه الحركة، وفقط لدى المراقب الذي يرى السفينة تتحرك. في إطار السفينة نفسها ما زال طولها 100 م.",
+st_t:"مختبر مخطط الزمكان",st_p:"مخطط مينكوفسكي ومخروط الضوء عند 45 درجة. الحدث P يقع عند t = 5 ثوان و x = 3 ثوان ضوئية في الإطار S. تغيير بيتا يميل محاور الإطار المتحرك S' نحو مخروط الضوء.",st_b:"سرعة الإطار بيتا = v / c",st_tp:"زمن الحدث في S' (ثانية)",st_xp:"موضع الحدث في S' (ثانية ضوئية)",st_i:"مربع الفاصل (ثانية ضوئية)^2، نفسه في الإطارين",st_n:"إحداثيات الحدث تتغير مع بيتا، أما الفاصل فلا يتغير. محاور S' تميل دائما بتماثل نحو مخروط الضوء ولا تتجاوزه أبدا.",
+va_t:"مختبر جمع السرعات",va_p:"سفينة تتحرك بسرعة v وتطلق مسبارا إلى الأمام بسرعة u' في إطارها. قاعدة الجمع لأينشتاين تحل محل الجمع الكلاسيكي.",va_u:"سرعة المسبار في إطار السفينة u' (بوحدات c)",va_v:"سرعة السفينة v (بوحدات c)",va_o:"سرعة المسبار كما ترى من الأرض",va_c:"الجمع الكلاسيكي (للمقارنة)",va_n:"حتى 0.8 c زائد 0.8 c يعطي 0.976 c فقط. القاعدة تحمي حد السرعة الكوني تلقائيا.",
+em_t:"مختبر الطاقة والزخم",em_p:"إلكترون (طاقة سكونه 0.511 MeV) يتسارع. راقب طاقته الكلية وطاقة حركته وزخمه تكبر بلا حد كلما اقتربت بيتا من 1، بينما لا تصل سرعته أبدا إلى c.",em_b:"سرعة الإلكترون بيتا = v / c",em_g:"معامل لورنتز جاما",em_e:"الطاقة الكلية E (MeV)",em_k:"طاقة الحركة K (MeV)",em_p2:"الزخم مضروبا في c، أي pc (MeV)",em_n:"الطاقة والزخم يستمران في النمو متجاوزين القيم الكلاسيكية، لكن بيتا تبقى دون 1. سرعة الضوء حد للسرعة لا للطاقة.",
+me_t:"مختبر الكتلة والطاقة",me_p:"طاقة السكون مختبئة داخل كل كتلة. أدخل كتلة وشاهد الطاقة المحبوسة فيها لو تحولت بالكامل.",me_m:"الكتلة (جرام)",me_j:"الطاقة (جول)",me_k:"الطاقة (كيلوواط ساعة)",me_t2:"المكافئ (كيلوطن من TNT)",me_n:"الجرام الواحد يحمل نحو 9 x 10^13 جول. التفاعلات النووية تحرر جزءا صغيرا فقط من هذا، ومع ذلك يغذي هذا الجزء النجوم والمفاعلات.",
+lb_t:"مختبر انحناء الضوء",lb_p:"شعاع ضوء يلامس نجم نصف قطره يساوي نصف قطر الشمس. النسبية العامة تحني الشعاع بالزاوية ألفا = 4 G M / (c^2 R). حرك الكتلة وشاهد الانحناء يكبر.",lb_m:"كتلة النجم (كتل شمسية)",lb_a:"زاوية الانحراف (ثانية قوسية)",lb_n:"لكتلة شمسية واحدة التنبؤ هو 1.75 ثانية قوسية، ضعف قيمة نيوتن. وقياسات كسوف 1919 طابقت رقم أينشتاين.",
+gps_t:"مختبر ساعات GPS",gps_p:"ساعة القمر الصناعي تشعر بتأثيرين متنافسين: حركتها تبطئها (النسبية الخاصة) والجاذبية الأضعف على الارتفاع تسرعها (النسبية العامة). حرك ارتفاع المدار.",gps_a:"ارتفاع المدار (كم)",gps_s:"تأثير الحركة (ميكروثانية في اليوم)",gps_g:"تأثير الجاذبية (ميكروثانية في اليوم)",gps_n2:"التأثير الصافي (ميكروثانية في اليوم)",gps_n:"عند ارتفاع GPS البالغ نحو 20,200 كم يكون الصافي نحو +38 ميكروثانية في اليوم. تجاهله يفسد المواقع بنحو 11 كم كل يوم."}};
+function simHead(x){return `<div class="sim"><h3>${x[0]}</h3><p class="purpose">${x[1]}</p>`}
+function buildSims(L){
+ const s = SIMTXT[L];
+ if(L==='en'||L==='ar'){
+ }
+ return s;
+}
+</script>
+<script>
+let LANG = localStorage.getItem('rel-lang') || 'en';
+const C = 299792458;
+function gamma(b){return 1/Math.sqrt(1-b*b)}
+function simHTML(i){
+ const s = SIMTXT[LANG], n = T[LANG].notice;
+ const R = (label,val)=>`<div class="read">${label}: <b>${val}</b></div>`;
+ const NOTE = t=>`<div class="note"><b>${n}</b>${t}</div>`;
+ const SL = (id,min,max,step,val,label)=>`<div class="ctl"><label>${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><span id="${id}V">${val}</span></div>`;
+ if(i===0) return simHead([s.gal_t,s.gal_p])+
+  `<canvas id="galCv" height="170"></canvas>`+
+  SL('galV',0,30,1,15,s.gal_v)+SL('galU',-20,20,1,10,s.gal_u)+
+  `<div class="reads">${R(s.gal_r,'<span id="galRU"></span>')}</div>`+NOTE(s.gal_n)+`</div>`+
+  simHead([s.mm_t,s.mm_p])+
+  SL('mmV',0,10,0.5,3,s.mm_v)+
+  `<div class="reads">${R(s.mm_e,'<span id="mmExp"></span>')}${R(s.mm_o,'<span id="mmObs"></span>')}</div>`+NOTE(s.mm_n)+`</div>`;
+ if(i===1) return simHead([s.lc_t,s.lc_p])+
+  `<canvas id="lcCv" height="190"></canvas>`+
+  SL('lcB',0,0.99,0.01,0.6,s.lc_b)+
+  `<div class="reads">${R(s.lc_g,'<span id="lcG"></span>')}${R(s.lc_tk,'<span id="lcTk"></span>')}</div>`+NOTE(s.lc_n)+`</div>`+
+  simHead([s.mu_t,s.mu_p])+
+  SL('muB',0.9,0.999,0.001,0.998,s.mu_b)+
+  `<div class="reads">${R(s.mu_c,'<span id="muCl"></span>')}${R(s.mu_r,'<span id="muRe"></span>')}</div>`+NOTE(s.mu_n)+`</div>`;
+ if(i===2) return simHead([s.len_t,s.len_p])+
+  `<canvas id="lenCv" height="150"></canvas>`+
+  SL('lenB',0,0.99,0.01,0.8,s.len_b)+
+  `<div class="reads">${R(s.len_l,'<span id="lenL"></span>')}</div>`+NOTE(s.len_n)+`</div>`+
+  simHead([s.st_t,s.st_p])+
+  `<canvas id="stCv" height="300"></canvas>`+
+  SL('stB',0,0.9,0.05,0.6,s.st_b)+
+  `<div class="reads">${R(s.st_tp,'<span id="stTp"></span>')}${R(s.st_xp,'<span id="stXp"></span>')}${R(s.st_i,'<span id="stI"></span>')}</div>`+NOTE(s.st_n)+`</div>`+
+  simHead([s.va_t,s.va_p])+
+  SL('vaU',0,0.99,0.01,0.8,s.va_u)+SL('vaV',0,0.99,0.01,0.8,s.va_v)+
+  `<div class="reads">${R(s.va_o,'<span id="vaO"></span>')}${R(s.va_c,'<span id="vaCl"></span>')}</div>`+NOTE(s.va_n)+`</div>`;
+ if(i===3) return simHead([s.em_t,s.em_p])+
+  SL('emB',0,0.999,0.001,0.8,s.em_b)+
+  `<div class="reads">${R(s.em_g,'<span id="emG"></span>')}${R(s.em_e,'<span id="emE"></span>')}${R(s.em_k,'<span id="emK"></span>')}${R(s.em_p2,'<span id="emP"></span>')}</div>`+NOTE(s.em_n)+`</div>`+
+  simHead([s.me_t,s.me_p])+
+  `<div class="ctl"><label>${s.me_m}</label><input type="number" id="meM" value="1" min="0" step="0.5"></div>`+
+  `<div class="reads">${R(s.me_j,'<span id="meJ"></span>')}${R(s.me_k,'<span id="meKw"></span>')}${R(s.me_t2,'<span id="meKt"></span>')}</div>`+NOTE(s.me_n)+`</div>`;
+ return simHead([s.lb_t,s.lb_p])+
+  `<canvas id="lbCv" height="220"></canvas>`+
+  SL('lbM',0.2,5,0.1,1,s.lb_m)+
+  `<div class="reads">${R(s.lb_a,'<span id="lbA"></span>')}</div>`+NOTE(s.lb_n)+`</div>`+
+  simHead([s.gps_t,s.gps_p])+
+  SL('gpsA',0,40000,100,20200,s.gps_a)+
+  `<div class="reads">${R(s.gps_s,'<span id="gpsSR"></span>')}${R(s.gps_g,'<span id="gpsGR"></span>')}${R(s.gps_n2,'<span id="gpsNet"></span>')}</div>`+NOTE(s.gps_n)+`</div>`;
+}
+const FM = [
+[0,"x' = x - vt","Galilean transformation (position)","تحويل جاليليو (الموضع)"],
+[0,"u = u' + v","Classical velocity addition","جمع السرعات الكلاسيكي"],
+[0,"\\Delta N \\approx \\dfrac{2 L v^2}{\\lambda c^2}","Expected Michelson-Morley fringe shift","انزياح الهدب المتوقع عند مايكلسون ومورلي"],
+[1,"\\gamma = \\dfrac{1}{\\sqrt{1 - \\beta^2}}, \\quad \\beta = \\dfrac{v}{c}","The Lorentz factor","معامل لورنتز"],
+[1,"\\Delta t = \\gamma \\, \\Delta \\tau","Time dilation","تمدد الزمن"],
+[2,"x' = \\gamma (x - vt), \\qquad t' = \\gamma \\left(t - \\dfrac{vx}{c^2}\\right)","Lorentz transformations","تحويلات لورنتز"],
+[2,"L = \\dfrac{L_0}{\\gamma}","Length contraction","انكماش الطول"],
+[2,"u = \\dfrac{u' + v}{1 + u'v/c^2}","Relativistic velocity addition","جمع السرعات النسبي"],
+[2,"\\Delta s^2 = c^2 \\Delta t^2 - \\Delta x^2","Spacetime interval (invariant)","فاصل الزمكان (ثابت)"],
+[3,"p = \\gamma m v","Relativistic momentum","الزخم النسبي"],
+[3,"E_0 = m c^2, \\qquad E = \\gamma m c^2, \\qquad K = (\\gamma - 1) m c^2","Rest, total and kinetic energy","طاقة السكون والطاقة الكلية وطاقة الحركة"],
+[3,"E^2 = (pc)^2 + (mc^2)^2","Energy-momentum relation","علاقة الطاقة والزخم"],
+[4,"\\alpha = \\dfrac{4 G M}{c^2 R}","Light deflection by a mass","انحراف الضوء بفعل كتلة"],
+[4,"r_s = \\dfrac{2 G M}{c^2}","Schwarzschild radius","نصف قطر شفارتزشيلد"],
+[4,"\\dfrac{\\Delta t_{far} - \\Delta t_{near}}{\\Delta t} \\approx \\dfrac{g h}{c^2}","Gravitational time dilation (weak field)","تمدد الزمن الثقالي (مجال ضعيف)"]];
+function buildAll(){
+ const t = T[LANG];
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i'); if(t[k]) el.textContent=t[k];});
+ document.getElementById('homeGrid').innerHTML = LEC.map((L,i)=>
+  `<div class="card"><span class="tag">${t.lecTag[i]}</span><h3>${LANG==='ar'?L.ta:L.t}</h3><p>${t.syl[i][2]}</p><button class="btn alt" onclick="go('l${i+1}')">${t.lecTag[i]}</button></div>`).join('');
+ document.getElementById('sylBody').innerHTML = t.syl.map((r,i)=>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ LEC.forEach((L,i)=>{
+  document.getElementById('pg-l'+(i+1)).innerHTML =
+   `<span class="tag">${t.lecTag[i]}</span><h2 class="sec" style="margin-top:6px">${LANG==='ar'?L.ta:L.t}</h2>`+
+   `<div class="card"><h3>${t.outcomes}</h3><ul class="out">${(LANG==='ar'?L.oa:L.o).map(x=>`<li>${x}</li>`).join('')}</ul>`+
+   `<a class="btn" href="${DL[L.pdf]}">${t.download}</a></div>`+ simHTML(i);
+ });
+ document.getElementById('fmBody').innerHTML = LEC.map((L,i)=>{
+  const rows = FM.filter(f=>f[0]===i).map(f=>`<tr><td>\\(${f[1]}\\)</td><td>${LANG==='ar'?f[3]:f[2]}</td></tr>`).join('');
+  return `<h2 class="sec">${t.lecTag[i]}: ${LANG==='ar'?L.ta:L.t}</h2><table>${rows}</table>`;}).join('');
+ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false}]});
+ bindSims();
+}
+function go(p){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+ document.getElementById('pg-'+p).classList.add('on');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-p')===p));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.getAttribute('data-p'))));
+document.getElementById('langBtn').addEventListener('click',()=>{
+ LANG = LANG==='en'?'ar':'en'; localStorage.setItem('rel-lang',LANG);
+ document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar'?'rtl':'ltr';
+ document.getElementById('langBtn').textContent = LANG==='ar'?'English':'عربي';
+ buildAll();
+});
+function V(id){const e=document.getElementById(id); return e?parseFloat(e.value):0}
+function setV(id,txt){const e=document.getElementById(id); if(e) e.textContent=txt}
+function bindRange(id,fn){const e=document.getElementById(id); if(!e) return; const lab=document.getElementById(id+'V');
+ const h=()=>{if(lab) lab.textContent=e.value; fn()}; e.addEventListener('input',h); h();}
+function ctx(id){const c=document.getElementById(id); return c?c.getContext('2d'):null}
+function fit(c){const r=c.getBoundingClientRect(); c.width=r.width; }
+function bindSims(){
+ bindRange('galV',updGal); bindRange('galU',updGal);
+ bindRange('mmV',()=>{const v=V('mmV')*1e4, L=11, lam=550e-9; const dN=2*L*v*v/(lam*C*C);
+  setV('mmExp',dN.toFixed(3)+' fringes'); setV('mmObs','0.000 fringes');});
+ bindRange('lcB',()=>{const b=V('lcB'),g=gamma(b); setV('lcG',g.toFixed(3)); setV('lcTk',(10*g).toFixed(1)+' ns'); drawLC(b);});
+ bindRange('muB',()=>{const b=V('muB'),g=gamma(b),tau=2.2e-6,d=10000;
+  const cl=Math.exp(-d/(b*C*tau)), re=Math.exp(-d/(g*b*C*tau));
+  setV('muCl',(100*cl).toExponential(1)+' %'); setV('muRe',(100*re).toFixed(1)+' %');});
+ bindRange('lenB',()=>{const b=V('lenB'); setV('lenL',(100/gamma(b)).toFixed(1)+' m'); drawLen(b);});
+ bindRange('stB',()=>{const b=V('stB'),g=gamma(b),t=5,x=3;
+  const tp=g*(t-b*x), xp=g*(x-b*t); setV('stTp',tp.toFixed(2)); setV('stXp',xp.toFixed(2));
+  setV('stI',(t*t-x*x).toFixed(1)); drawST(b);});
+ bindRange('vaU',updVA); bindRange('vaV',updVA);
+ bindRange('emB',()=>{const b=V('emB'),g=gamma(b),E=g*0.511;
+  setV('emG',g.toFixed(3)); setV('emE',E.toFixed(3)); setV('emK',(E-0.511).toFixed(3)); setV('emP',(g*b*0.511).toFixed(3));});
+ bindRange('lbM',()=>{const m=V('lbM'); setV('lbA',(1.75*m).toFixed(2)+' "'); drawLB(m);});
+ bindRange('gpsA',()=>{const alt=V('gpsA')*1000, Re=6.371e6, r=Re+alt, GM=3.986e14;
+  const v=Math.sqrt(GM/r), sr=-0.5*v*v/(C*C)*86400*1e6, gr=GM/(C*C)*(1/Re-1/r)*86400*1e6;
+  setV('gpsSR',sr.toFixed(1)); setV('gpsGR','+'+gr.toFixed(1)); setV('gpsNet',(sr+gr>=0?'+':'')+(sr+gr).toFixed(1));});
+ const me=document.getElementById('meM');
+ if(me){const h=()=>{const g=Math.max(0,parseFloat(me.value)||0), E=g/1000*C*C;
+   setV('meJ',E.toExponential(3)+' J'); setV('meKw',(E/3.6e6).toExponential(3)); setV('meKt',(E/4.184e12).toFixed(2));};
+  me.addEventListener('input',h); h();}
+ const gc=document.getElementById('galCv'); if(gc){fit(gc); }
+ const lc=document.getElementById('lcCv'); if(lc){fit(lc); drawLC(V('lcB'));}
+ const ln=document.getElementById('lenCv'); if(ln){fit(ln); drawLen(V('lenB'));}
+ const st=document.getElementById('stCv'); if(st){fit(st); drawST(V('stB'));}
+ const lb=document.getElementById('lbCv'); if(lb){fit(lb); drawLB(V('lbM'));}
+}
+function updGal(){setV('galRU',(V('galV')+V('galU'))+' m/s')}
+function updVA(){const u=V('vaU'),v=V('vaV'); setV('vaO',((u+v)/(1+u*v)).toFixed(3)+' c'); setV('vaCl',(u+v).toFixed(2)+' c')}
+function drawLC(b){
+ const c=document.getElementById('lcCv'); if(!c) return; const x=c.getContext('2d'),W=c.width,H=c.height;
+ x.clearRect(0,0,W,H); const cx=W/2, top=25, bot=H-25, mid=(top+bot)/2;
+ x.strokeStyle='#4da3ff'; x.lineWidth=2; x.beginPath(); x.moveTo(cx-90,top); x.lineTo(cx+90,top); x.moveTo(cx-90,bot); x.lineTo(cx+90,bot); x.stroke();
+ const ph=(Date.now()/900)%2, yy=ph<1? top+(bot-top)*ph : bot-(bot-top)*(ph-1);
+ const dx=(yy-mid)*b;
+ x.strokeStyle='#ffb84d'; x.setLineDash([5,4]); x.beginPath(); x.moveTo(cx,mid); x.lineTo(cx+dx,yy); x.stroke(); x.setLineDash([]);
+ x.fillStyle='#ffb84d'; x.beginPath(); x.arc(cx+dx,yy,5,0,7); x.fill();
+ x.fillStyle='#9fb0d0'; x.font='13px sans-serif';
+ x.fillText(LANG==='ar'?'المسار كما يراه المختبر':'Path seen from the lab',12,18);
+}
+function drawLen(b){
+ const c=document.getElementById('lenCv'); if(!c) return; const x=c.getContext('2d'),W=c.width,H=c.height;
+ x.clearRect(0,0,W,H); const L0=W*0.7, L=L0/gamma(b), y=H/2;
+ x.fillStyle='#16233f'; x.strokeStyle='#4da3ff'; x.lineWidth=2;
+ x.beginPath(); x.moveTo(30,y); x.lineTo(30+L*0.8,y-26); x.lineTo(30+L,y); x.lineTo(30+L*0.8,y+26); x.lineTo(30,y+26); x.closePath(); x.fill(); x.stroke();
+ x.strokeStyle='#ffb84d'; x.beginPath(); x.moveTo(30,y+48); x.lineTo(30+L,y+48); x.stroke();
+ x.fillStyle='#e8edf7'; x.font='13px sans-serif'; x.fillText((100/gamma(b)).toFixed(1)+' m',30+L/2-16,y+68);
+}
+function drawST(b){
+ const c=document.getElementById('stCv'); if(!c) return; const x=c.getContext('2d'),W=c.width,H=c.height;
+ x.clearRect(0,0,W,H); const ox=W/2, oy=H-30, sc=Math.min(W,H)/13;
+ x.strokeStyle='#5a6c94'; x.beginPath(); x.moveTo(10,oy); x.lineTo(W-10,oy); x.moveTo(ox,oy); x.lineTo(ox,10); x.stroke();
+ x.strokeStyle='#ffb84d'; x.beginPath(); x.moveTo(ox-5.5*sc,oy-5.5*sc); x.lineTo(ox+5.5*sc,oy-5.5*sc); x.moveTo(ox+5.5*sc,oy-5.5*sc); x.lineTo(ox+5.5*sc,oy); x.lineTo(ox-5.5*sc,oy); x.closePath(); x.stroke();
+ const a=Math.atan(b);
+ x.strokeStyle='#4da3ff'; x.beginPath();
+ x.moveTo(ox-Math.sin(a)*6*sc,oy+Math.cos(a)*6*sc); x.lineTo(ox+Math.sin(a)*6*sc,oy-Math.cos(a)*6*sc); x.stroke();
+ x.beginPath(); x.moveTo(ox-Math.cos(a)*6*sc,oy+Math.sin(a)*6*sc); x.lineTo(ox+Math.cos(a)*6*sc,oy-Math.sin(a)*6*sc); x.stroke();
+ x.fillStyle='#39d98a'; x.beginPath(); x.arc(ox+3*sc,oy-5*sc,5,0,7); x.fill();
+ x.fillStyle='#e8edf7'; x.font='13px sans-serif'; x.fillText('P',ox+3*sc+9,oy-5*sc);
+ x.fillStyle='#9fb0d0'; x.fillText("ct'",ox+Math.sin(a)*6*sc+6,oy-Math.cos(a)*6*sc+4); x.fillText("x'",ox+Math.cos(a)*6*sc-16,oy-Math.sin(a)*6*sc-6);
+}
+function drawLB(m){
+ const c=document.getElementById('lbCv'); if(!c) return; const x=c.getContext('2d'),W=c.width,H=c.height;
+ x.clearRect(0,0,W,H); const cx=W*0.42, cy=H/2, r=34;
+ const grd=x.createRadialGradient(cx,cy,4,cx,cy,r); grd.addColorStop(0,'#ffe9a8'); grd.addColorStop(1,'#ffb84d');
+ x.fillStyle=grd; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill();
+ const bend=Math.min(46,10*m), y0=cy-r-16;
+ x.strokeStyle='#4da3ff'; x.lineWidth=2; x.beginPath(); x.moveTo(8,y0); x.lineTo(cx+40,y0+bend*0.35); x.lineTo(W-8,y0+bend); x.stroke();
+ x.fillStyle='#9fb0d0'; x.font='13px sans-serif'; x.fillText((1.75*m).toFixed(2)+' "',W-90,30);
+}
+function animGal(){
+ const c=document.getElementById('galCv'); if(!c||!document.getElementById('pg-l1').classList.contains('on')){requestAnimationFrame(animGal); return;}
+ const x=c.getContext('2d'),W=c.width,H=c.height; x.clearRect(0,0,W,H);
+ const v=V('galV'), u=V('galU'), t=(Date.now()/1000)%6;
+ const tx=20+ (t*(10+v*0.7))%(W-220);
+ x.fillStyle='#26355c'; x.fillRect(0,H-28,W,4);
+ x.fillStyle='#4da3ff'; x.fillRect(tx,H-78,180,44);
+ x.fillStyle='#0d1526'; x.fillRect(tx+14,H-68,34,20); x.fillRect(tx+60,H-68,34,20); x.fillRect(tx+106,H-68,34,20);
+ const bx=tx+90 + t*u*4;
+ x.fillStyle='#ffb84d'; x.beginPath(); x.arc(Math.min(Math.max(bx,8),W-8),H-100,7,0,7); x.fill();
+ requestAnimationFrame(animGal);
+}
+document.documentElement.lang=LANG; document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+document.getElementById('langBtn').textContent = LANG==='ar'?'English':'عربي';
+buildAll();
+(function loop(){ if(document.getElementById('lcCv')&&document.getElementById('pg-l2').classList.contains('on')) drawLC(V('lcB')); requestAnimationFrame(loop); })();
+requestAnimationFrame(animGal);
+</script>
+</body>
+</html>
